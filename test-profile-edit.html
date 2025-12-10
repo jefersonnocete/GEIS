@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Edit Test - GEIS</title>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f9fafb;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+        .header {
+            margin-bottom: 24px;
+        }
+        .test-section {
+            margin-bottom: 32px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .test-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        .test-description {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+        .test-steps {
+            list-style: decimal;
+            margin-left: 20px;
+        }
+        .test-steps li {
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        .expected-result {
+            background: #dcfce7;
+            border: 1px solid #bbf7d0;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .expected-result strong {
+            color: #166534;
+        }
+        .link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #0D47A1;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .link:hover {
+            background: #1565C0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="color: #1f2937; margin-bottom: 8px;">Profile Edit Functionality Test</h1>
+            <p style="color: #6b7280;">Test the employee profile editing functionality in GEIS</p>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">🧪 Test Case: Employee Profile Editing</div>
+            <div class="test-description">
+                This test verifies that employees can edit their personal information (phone, address, emergency contact) in their profile section.
+            </div>
+            
+            <div class="test-title" style="font-size: 16px; margin-top: 20px;">Test Steps:</div>
+            <ol class="test-steps">
+                <li>Navigate to the employee dashboard using the link below</li>
+                <li>Login with employee credentials:
+                    <ul style="margin-top: 4px;">
+                        <li><strong>Username:</strong> john.doe@gov.ph</li>
+                        <li><strong>Password:</strong> password123</li>
+                    </ul>
+                </li>
+                <li>Click on "My Profile" tab in the sidebar</li>
+                <li>Verify that the following fields are initially read-only (grayed out):
+                    <ul style="margin-top: 4px;">
+                        <li>Phone</li>
+                        <li>Address</li>
+                        <li>Emergency Contact</li>
+                    </ul>
+                </li>
+                <li>Click the "Edit Profile" button</li>
+                <li>Verify that the fields become editable (white background)</li>
+                <li>Modify the phone number (e.g., change to "+63 912 555 1234")</li>
+                <li>Modify the address (e.g., add "Updated" to the end)</li>
+                <li>Modify the emergency contact (e.g., change name to "John Smith")</li>
+                <li>Click "Save Changes" button</li>
+                <li>Verify success message appears</li>
+                <li>Verify fields return to read-only state with updated values</li>
+                <li>Test the "Cancel" functionality by clicking "Edit Profile" again, making changes, then clicking "Cancel"</li>
+            </ol>
+
+            <div class="expected-result">
+                <strong>Expected Result:</strong> 
+                <ul style="margin: 8px 0 0 20px;">
+                    <li>Profile fields should toggle between read-only and editable states</li>
+                    <li>Changes should be saved and persist when switching tabs</li>
+                    <li>Cancel should revert changes back to original values</li>
+                    <li>Success/error messages should appear appropriately</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">🔧 Technical Implementation Details</div>
+            <div class="test-description">
+                The profile editing functionality has been implemented with the following features:
+            </div>
+            <ul style="margin-left: 20px; color: #374151;">
+                <li><strong>State Management:</strong> Uses <code>isEditingProfile</code> state to toggle edit mode</li>
+                <li><strong>Form Handling:</strong> Separate <code>profileForm</code> state for managing form data</li>
+                <li><strong>Visual Feedback:</strong> Background color changes (gray → white) when fields become editable</li>
+                <li><strong>API Integration:</strong> Calls <code>apiService.updateEmployee()</code> to save changes</li>
+                <li><strong>Error Handling:</strong> Toast notifications for success/error states</li>
+                <li><strong>Data Persistence:</strong> Updates local state after successful API call</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">📋 Test Checklist</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+                <div>
+                    <strong>Functionality Tests:</strong>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>☐ Edit button enables editing</li>
+                        <li>☐ Fields become editable</li>
+                        <li>☐ Save button works</li>
+                        <li>☐ Cancel button reverts changes</li>
+                        <li>☐ Success message appears</li>
+                    </ul>
+                </div>
+                <div>
+                    <strong>UI/UX Tests:</strong>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>☐ Visual feedback (background color)</li>
+                        <li>☐ Button state changes</li>
+                        <li>☐ Form validation</li>
+                        <li>☐ Responsive design</li>
+                        <li>☐ Loading states</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <a href="http://localhost:5173/employee" class="link" target="_blank">
+            🚀 Open Employee Dashboard for Testing
+        </a>
+
+        <div style="margin-top: 24px; padding: 16px; background: #fef3c7; border: 1px solid #fbbf24; border-radius: 6px;">
+            <strong style="color: #92400e;">Note:</strong> 
+            <span style="color: #92400e;">Make sure the development server is running on localhost:5173 before testing.</span>
+        </div>
+    </div>
+</body>
+</html>

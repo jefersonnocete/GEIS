@@ -1,0 +1,25 @@
+<?php
+// CORS Configuration
+function setCorsHeaders() {
+    // Allow from any origin for development
+    header("Access-Control-Allow-Origin: *");
+    header('Access-Control-Allow-Credentials: false');
+    header('Access-Control-Max-Age: 86400');    // cache for 1 day
+
+    // Access-Control headers are received during OPTIONS requests
+    if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
+        if (isset($_SERVER['HTTP_ACCESS_CONTROL_REQUEST_METHOD']))
+            header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");         
+
+        if (isset($_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']))
+            header("Access-Control-Allow-Headers: {$_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']}");
+
+        exit(0);
+    }
+
+    header('Content-Type: application/json; charset=UTF-8');
+}
+
+// Call this function at the beginning of each API endpoint
+setCorsHeaders();
+?>

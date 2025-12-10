@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Approval Test - GEIS</title>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f9fafb;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+        .header {
+            margin-bottom: 24px;
+        }
+        .test-section {
+            margin-bottom: 32px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .test-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        .test-description {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+        .test-steps {
+            list-style: decimal;
+            margin-left: 20px;
+        }
+        .test-steps li {
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        .expected-result {
+            background: #dcfce7;
+            border: 1px solid #bbf7d0;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .expected-result strong {
+            color: #166534;
+        }
+        .link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #0D47A1;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 8px 8px 8px 0;
+        }
+        .link:hover {
+            background: #1565C0;
+        }
+        .link.employee {
+            background: #059669;
+        }
+        .link.employee:hover {
+            background: #047857;
+        }
+        .workflow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .workflow-step {
+            padding: 16px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+        .workflow-step h4 {
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        .feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+        .feature-item span {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="color: #1f2937; margin-bottom: 8px;">🚀 Request Approval System - GEIS</h1>
+            <p style="color: #6b7280;">Test the complete employee request submission and HR approval workflow</p>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">📋 Complete Workflow Test</div>
+            <div class="test-description">
+                This test covers the full request lifecycle: Employee submits → HR reviews → HR approves/rejects → Employee sees result
+            </div>
+            
+            <div class="workflow">
+                <div class="workflow-step">
+                    <h4>👤 Employee Side</h4>
+                    <ol style="margin-left: 16px; font-size: 14px;">
+                        <li>Login as employee</li>
+                        <li>Go to "Requests" tab</li>
+                        <li>Submit a new request</li>
+                        <li>View request status</li>
+                    </ol>
+                </div>
+                <div class="workflow-step">
+                    <h4>👥 HR Side</h4>
+                    <ol style="margin-left: 16px; font-size: 14px;">
+                        <li>Login as HR staff</li>
+                        <li>Go to "Requests" tab</li>
+                        <li>Review pending requests</li>
+                        <li>Approve or reject with reason</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">🧪 Test Scenario: Leave Request Approval</div>
+            
+            <div class="test-title" style="font-size: 16px; margin-top: 20px;">Step 1: Employee Submits Request</div>
+            <ol class="test-steps">
+                <li>Open Employee Dashboard and login with:
+                    <ul style="margin-top: 4px;">
+                        <li><strong>Username:</strong> john.doe@gov.ph</li>
+                        <li><strong>Password:</strong> password123</li>
+                    </ul>
+                </li>
+                <li>Click on "Requests" tab in the sidebar</li>
+                <li>Click "New Request" button</li>
+                <li>Fill out the form:
+                    <ul style="margin-top: 4px;">
+                        <li><strong>Type:</strong> Leave Request</li>
+                        <li><strong>Title:</strong> "Annual Leave - Family Vacation"</li>
+                        <li><strong>Description:</strong> "Requesting 5 days leave for family vacation"</li>
+                        <li><strong>Start Date:</strong> Next Monday</li>
+                        <li><strong>End Date:</strong> Next Friday</li>
+                        <li><strong>Priority:</strong> Normal</li>
+                    </ul>
+                </li>
+                <li>Click "Submit Request"</li>
+                <li>Verify success message and request appears in list with "Pending" status</li>
+            </ol>
+
+            <div class="test-title" style="font-size: 16px; margin-top: 20px;">Step 2: HR Reviews and Approves</div>
+            <ol class="test-steps">
+                <li>Open HR Dashboard and login with:
+                    <ul style="margin-top: 4px;">
+                        <li><strong>Username:</strong> hr.manager@gov.ph</li>
+                        <li><strong>Password:</strong> password123</li>
+                    </ul>
+                </li>
+                <li>Click on "Requests" tab in the sidebar</li>
+                <li>Verify the new request appears in the list</li>
+                <li>Check the request details (employee name, type, description, dates)</li>
+                <li>Click "View Details" to see full request information</li>
+                <li>Click "✅ Approve" button</li>
+                <li>Verify success message and status changes to "Approved"</li>
+            </ol>
+
+            <div class="test-title" style="font-size: 16px; margin-top: 20px;">Step 3: Test Rejection Workflow</div>
+            <ol class="test-steps">
+                <li>Submit another request as employee (different dates)</li>
+                <li>As HR, click "❌ Reject" button</li>
+                <li>Enter rejection reason: "Insufficient leave balance"</li>
+                <li>Click "Reject Request"</li>
+                <li>Verify status changes to "Rejected" with reason displayed</li>
+            </ol>
+
+            <div class="expected-result">
+                <strong>Expected Results:</strong> 
+                <ul style="margin: 8px 0 0 20px;">
+                    <li>Requests flow seamlessly from employee to HR</li>
+                    <li>HR can see all pending requests with full details</li>
+                    <li>Approval/rejection updates status immediately</li>
+                    <li>Rejection reasons are captured and displayed</li>
+                    <li>Real-time updates reflect in both dashboards</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">✨ New Features Implemented</div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span>📝</span>
+                    <div>
+                        <strong>Request Management Tab</strong><br>
+                        <small>Added to HR navigation</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span>🔍</span>
+                    <div>
+                        <strong>Request Filtering</strong><br>
+                        <small>Filter by status and search</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span>✅</span>
+                    <div>
+                        <strong>One-Click Approval</strong><br>
+                        <small>Quick approve/reject actions</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span>📋</span>
+                    <div>
+                        <strong>Detailed Request View</strong><br>
+                        <small>Modal with full information</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span>💬</span>
+                    <div>
+                        <strong>Rejection Reasons</strong><br>
+                        <small>Required feedback for rejections</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span>🔄</span>
+                    <div>
+                        <strong>Real-time Updates</strong><br>
+                        <small>Status changes reflect immediately</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span>🎨</span>
+                    <div>
+                        <strong>Visual Status Indicators</strong><br>
+                        <small>Color-coded status badges</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span>📊</span>
+                    <div>
+                        <strong>Request Statistics</strong><br>
+                        <small>Pending count in navigation</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">🔐 Access Control & Permissions</div>
+            <div class="test-description">
+                The system implements proper role-based access control:
+            </div>
+            <ul style="margin-left: 20px; color: #374151;">
+                <li><strong>Employees:</strong> Can submit and view their own requests</li>
+                <li><strong>HR Staff:</strong> Can view all requests and approve/reject them</li>
+                <li><strong>Admin:</strong> Full access to all request management features</li>
+                <li><strong>API Security:</strong> JWT token validation for all operations</li>
+                <li><strong>Audit Logging:</strong> All approval/rejection actions are logged</li>
+            </ul>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="http://localhost:5173/employee" class="link employee" target="_blank">
+                👤 Employee Dashboard
+            </a>
+            <a href="http://localhost:5173/hr" class="link" target="_blank">
+                👥 HR Dashboard
+            </a>
+        </div>
+
+        <div style="margin-top: 24px; padding: 16px; background: #fef3c7; border: 1px solid #fbbf24; border-radius: 6px;">
+            <strong style="color: #92400e;">Testing Tips:</strong> 
+            <ul style="color: #92400e; margin: 8px 0 0 20px;">
+                <li>Use different browser tabs/windows for employee and HR dashboards</li>
+                <li>Test both approval and rejection workflows</li>
+                <li>Verify that status changes are reflected in real-time</li>
+                <li>Check that rejection reasons are properly displayed</li>
+                <li>Test the filtering and search functionality</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

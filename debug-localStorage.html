@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage Debug - GEIS</title>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f9fafb;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+        .section {
+            margin-bottom: 32px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .button {
+            padding: 8px 16px;
+            background: #0D47A1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 4px;
+        }
+        .button:hover {
+            background: #1565C0;
+        }
+        .button.danger {
+            background: #ef4444;
+        }
+        .button.danger:hover {
+            background: #dc2626;
+        }
+        .output {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 16px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            margin-top: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #f3f4f6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color: #1f2937; margin-bottom: 8px;">🔧 LocalStorage Debug Tool</h1>
+        <p style="color: #6b7280; margin-bottom: 24px;">Debug and fix employee data issues in localStorage</p>
+
+        <div class="section">
+            <h3>Employee Data Analysis</h3>
+            <button class="button" onclick="showEmployees()">Show All Employees</button>
+            <button class="button" onclick="analyzeEmployees()">Analyze Employee Data</button>
+            <button class="button" onclick="fixEmployeeIds()">Fix Employee IDs</button>
+            <button class="button danger" onclick="resetEmployees()">Reset Employee Data</button>
+            <div id="employeeOutput" class="output" style="display: none;"></div>
+        </div>
+
+        <div class="section">
+            <h3>Employee Table</h3>
+            <div id="employeeTable"></div>
+        </div>
+
+        <div class="section">
+            <h3>Quick Actions</h3>
+            <button class="button" onclick="clearAllData()">Clear All LocalStorage</button>
+            <button class="button" onclick="exportData()">Export Data</button>
+            <button class="button" onclick="showAllKeys()">Show All Keys</button>
+        </div>
+
+        <div class="section">
+            <h3>Test Operations</h3>
+            <input type="number" id="testEmployeeId" placeholder="Employee ID to test" style="padding: 8px; margin-right: 8px;">
+            <button class="button" onclick="testDelete()">Test Delete</button>
+            <button class="button" onclick="testFind()">Test Find</button>
+            <div id="testOutput" class="output" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            console.log(message);
+        }
+
+        function showOutput(elementId, content) {
+            const element = document.getElementById(elementId);
+            element.textContent = content;
+            element.style.display = 'block';
+        }
+
+        function showEmployees() {
+            const employees = JSON.parse(localStorage.getItem('geis_employees') || '[]');
+            const output = JSON.stringify(employees, null, 2);
+            showOutput('employeeOutput', output);
+            
+            // Also show in table format
+            showEmployeeTable(employees);
+        }
+
+        function showEmployeeTable(employees) {
+            if (!employees) {
+                employees = JSON.parse(localStorage.getItem('geis_employees') || '[]');
+            }
+            
+            let html = '<table><thead><tr><th>ID</th><th>Type</th><th>Employee ID</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr></thead><tbody>';
+            
+            employees.forEach(emp => {
+                html += `<tr>
+                    <td>${emp.id}</td>
+                    <td>${typeof emp.id}</td>
+                    <td>${emp.employee_id}</td>
+                    <td>${emp.name}</td>
+                    <td>${emp.email}</td>
+                    <td>${emp.department}</td>
+                    <td>
+                        <button class="button" onclick="deleteEmployee(${emp.id})">Delete</button>
+                    </td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table>';
+            document.getElementById('employeeTable').innerHTML = html;
+        }
+
+        function analyzeEmployees() {
+            const employees = JSON.parse(localStorage.getItem('geis_employees') || '[]');
+            
+            let analysis = `Employee Data Analysis:
+Total Employees: ${employees.length}
+
+ID Analysis:`;
+            
+            employees.forEach((emp, index) => {
+                analysis += `
+Employee ${index + 1}:
+  - ID: ${emp.id} (${typeof emp.id})
+  - Employee ID: ${emp.employee_id}
+  - Name: ${emp.name}
+  - Has all required fields: ${emp.id && emp.name && emp.email ? 'Yes' : 'No'}`;
+            });
+            
+            // Check for duplicate IDs
+            const ids = employees.map(emp => emp.id);
+            const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+            
+            if (duplicates.length > 0) {
+                analysis += `
+
+⚠️ DUPLICATE IDs FOUND: ${duplicates.join(', ')}`;
+            }
+            
+            // Check ID sequence
+            const maxId = Math.max(...ids);
+            const expectedNext = maxId + 1;
+            analysis += `
+
+Next ID should be: ${expectedNext}`;
+            
+            showOutput('employeeOutput', analysis);
+        }
+
+        function fixEmployeeIds() {
+            const employees = JSON.parse(localStorage.getItem('geis_employees') || '[]');
+            
+            // Ensure all IDs are numbers and sequential
+            employees.forEach((emp, index) => {
+                if (typeof emp.id !== 'number') {
+                    emp.id = parseInt(emp.id) || (index + 1);
+                }
+            });
+            
+            // Remove duplicates
+            const uniqueEmployees = employees.filter((emp, index, self) => 
+                index === self.findIndex(e => e.id === emp.id)
+            );
+            
+            localStorage.setItem('geis_employees', JSON.stringify(uniqueEmployees));
+            
+            showOutput('employeeOutput', `Fixed employee IDs. ${uniqueEmployees.length} employees remaining.`);
+            showEmployeeTable(uniqueEmployees);
+        }
+
+        function resetEmployees() {
+            if (confirm('This will reset all employee data to initial state. Continue?')) {
+                localStorage.removeItem('geis_employees');
+                showOutput('employeeOutput', 'Employee data reset. Refresh the GEIS application to load initial data.');
+            }
+        }
+
+        function deleteEmployee(id) {
+            const employees = JSON.parse(localStorage.getItem('geis_employees') || '[]');
+            const index = employees.findIndex(emp => emp.id === parseInt(id));
+            
+            if (index === -1) {
+                alert(`Employee with ID ${id} not found!`);
+                return;
+            }
+            
+            const deleted = employees.splice(index, 1)[0];
+            localStorage.setItem('geis_employees', JSON.stringify(employees));
+            
+            showOutput('testOutput', `Deleted employee: ${deleted.name} (ID: ${deleted.id})`);
+            showEmployeeTable(employees);
+        }
+
+        function testDelete() {
+            const id = document.getElementById('testEmployeeId').value;
+            if (!id) {
+                alert('Please enter an employee ID');
+                return;
+            }
+            
+            const employees = JSON.parse(localStorage.getItem('geis_employees') || '[]');
+            
+            let output = `Testing delete for ID: ${id} (${typeof id})
+
+Available employees:`;
+            
+            employees.forEach(emp => {
+                output += `
+- ID: ${emp.id} (${typeof emp.id}) - ${emp.name}`;
+            });
+            
+            const numericId = parseInt(id);
+            const index = employees.findIndex(emp => emp.id === numericId || emp.id === id);
+            
+            output += `
+
+Search Results:
+- Numeric ID: ${numericId}
+- Found at index: ${index}
+- Employee found: ${index !== -1 ? employees[index].name : 'NOT FOUND'}`;
+            
+            showOutput('testOutput', output);
+        }
+
+        function testFind() {
+            const id = document.getElementById('testEmployeeId').value;
+            if (!id) {
+                alert('Please enter an employee ID');
+                return;
+            }
+            
+            const employees = JSON.parse(localStorage.getItem('geis_employees') || '[]');
+            const employee = employees.find(emp => emp.id === parseInt(id));
+            
+            const output = employee ? 
+                `Found employee: ${JSON.stringify(employee, null, 2)}` : 
+                `Employee with ID ${id} not found`;
+            
+            showOutput('testOutput', output);
+        }
+
+        function clearAllData() {
+            if (confirm('This will clear ALL localStorage data. Continue?')) {
+                localStorage.clear();
+                alert('All data cleared. Refresh the GEIS application.');
+            }
+        }
+
+        function exportData() {
+            const data = {};
+            for (let key in localStorage) {
+                if (localStorage.hasOwnProperty(key)) {
+                    data[key] = localStorage.getItem(key);
+                }
+            }
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'geis_data_export.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showAllKeys() {
+            let output = 'LocalStorage Keys:\n';
+            for (let key in localStorage) {
+                if (localStorage.hasOwnProperty(key)) {
+                    const value = localStorage.getItem(key);
+                    output += `\n${key}: ${value.length} characters`;
+                }
+            }
+            showOutput('employeeOutput', output);
+        }
+
+        // Auto-load employee table on page load
+        window.onload = function() {
+            showEmployeeTable();
+        };
+    </script>
+</body>
+</html>

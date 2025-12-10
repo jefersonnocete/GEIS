@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Operations Debug - GEIS</title>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f9fafb;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+        .debug-section {
+            margin-bottom: 32px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .debug-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        .test-steps {
+            list-style: decimal;
+            margin-left: 20px;
+        }
+        .test-steps li {
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        .link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #0D47A1;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 8px 8px 8px 0;
+        }
+        .link:hover {
+            background: #1565C0;
+        }
+        .warning {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .warning strong {
+            color: #92400e;
+        }
+        .debug-info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .debug-info strong {
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="margin-bottom: 24px;">
+            <h1 style="color: #1f2937; margin-bottom: 8px;">🔧 Employee Operations Debug</h1>
+            <p style="color: #6b7280;">Debug the "Employee not found" issue when editing/deleting employees</p>
+        </div>
+
+        <div class="debug-section">
+            <div class="debug-title">🐛 Issue Description</div>
+            <p style="color: #6b7280; margin-bottom: 16px;">
+                When trying to edit or delete employees in the HR dashboard, you get an "Employee not found" error.
+                This is likely due to ID mismatches or data structure inconsistencies.
+            </p>
+            
+            <div class="debug-info">
+                <strong>Debug Steps Added:</strong>
+                <ul style="margin: 8px 0 0 20px; color: #1e40af;">
+                    <li>Console logging in handleDeleteEmployee function</li>
+                    <li>Console logging in handleEditEmployee function</li>
+                    <li>Console logging in handleUpdateEmployee function</li>
+                    <li>Enhanced error messages in mock data service</li>
+                    <li>Improved data structure handling in createEmployee/updateEmployee</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <div class="debug-title">🧪 Testing Steps</div>
+            <ol class="test-steps">
+                <li><strong>Open HR Dashboard:</strong> Login as HR Manager (hr.manager@gov.ph / password123)</li>
+                <li><strong>Open Browser Console:</strong> Press F12 → Console tab</li>
+                <li><strong>Go to Employee Management:</strong> Click "Employee Management" in sidebar</li>
+                <li><strong>Try to Edit an Employee:</strong> Click "Edit" button on any employee</li>
+                <li><strong>Check Console:</strong> Look for debug messages showing employee data</li>
+                <li><strong>Try to Delete an Employee:</strong> Click "Delete" button on any employee</li>
+                <li><strong>Check Console:</strong> Look for debug messages showing ID and available employees</li>
+                <li><strong>Add a New Employee:</strong> Use "Add Employee" to create a new employee</li>
+                <li><strong>Try Operations on New Employee:</strong> Edit/Delete the newly created employee</li>
+            </ol>
+        </div>
+
+        <div class="debug-section">
+            <div class="debug-title">🔍 What to Look For in Console</div>
+            <div style="color: #374151;">
+                <p><strong>When Editing:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><code>Editing employee: {id: X, name: "...", ...}</code></li>
+                    <li>Check if the employee object has all expected properties</li>
+                    <li>Verify the ID is a number, not a string</li>
+                </ul>
+                
+                <p><strong>When Deleting:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><code>Attempting to delete employee with ID: X number</code></li>
+                    <li><code>Available employees: [{id: 1, name: "..."}, ...]</code></li>
+                    <li><code>Delete result: {success: true/false, message: "..."}</code></li>
+                </ul>
+                
+                <p><strong>When Updating:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><code>Updating employee with form data: {id: X, name: "...", ...}</code></li>
+                    <li><code>Update result: {success: true/false, message: "..."}</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <div class="debug-title">🔧 Potential Issues & Solutions</div>
+            <div style="color: #374151;">
+                <p><strong>Issue 1: ID Type Mismatch</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Employee ID might be string instead of number</li>
+                    <li>Solution: Ensure parseInt() is used consistently</li>
+                </ul>
+                
+                <p><strong>Issue 2: Data Structure Inconsistency</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>New employees might have different structure than existing ones</li>
+                    <li>Solution: Normalize data structure in mock service</li>
+                </ul>
+                
+                <p><strong>Issue 3: LocalStorage Corruption</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Employee data in localStorage might be corrupted</li>
+                    <li>Solution: Clear localStorage and reload initial data</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <div class="debug-title">🚨 Quick Fix Options</div>
+            <div style="color: #374151;">
+                <p><strong>Option 1: Clear LocalStorage</strong></p>
+                <ol style="margin-left: 20px;">
+                    <li>Open Browser Console (F12)</li>
+                    <li>Type: <code>localStorage.clear()</code></li>
+                    <li>Refresh the page</li>
+                    <li>Try operations again</li>
+                </ol>
+                
+                <p><strong>Option 2: Reset Employee Data</strong></p>
+                <ol style="margin-left: 20px;">
+                    <li>Open Browser Console (F12)</li>
+                    <li>Type: <code>localStorage.removeItem('geis_employees')</code></li>
+                    <li>Refresh the page</li>
+                    <li>Initial employee data will be restored</li>
+                </ol>
+            </div>
+        </div>
+
+        <a href="http://localhost:5173/hr" class="link" target="_blank">
+            🚀 Open HR Dashboard for Testing
+        </a>
+
+        <div class="warning">
+            <strong>Important:</strong> 
+            <span style="color: #92400e;">
+                Keep the browser console open during testing to see the debug messages. 
+                The console will show exactly what's happening with the employee data and IDs.
+            </span>
+        </div>
+    </div>
+
+    <script>
+        // Add some helper functions for debugging
+        window.debugGEIS = {
+            clearEmployees: () => {
+                localStorage.removeItem('geis_employees');
+                console.log('Employee data cleared. Refresh the page to restore initial data.');
+            },
+            showEmployees: () => {
+                const employees = JSON.parse(localStorage.getItem('geis_employees') || '[]');
+                console.table(employees);
+                return employees;
+            },
+            clearAll: () => {
+                localStorage.clear();
+                console.log('All localStorage data cleared. Refresh the page.');
+            }
+        };
+        
+        console.log('Debug helpers available:');
+        console.log('- debugGEIS.showEmployees() - Show all employees');
+        console.log('- debugGEIS.clearEmployees() - Clear employee data');
+        console.log('- debugGEIS.clearAll() - Clear all data');
+    </script>
+</body>
+</html>
